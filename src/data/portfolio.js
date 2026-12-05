@@ -104,7 +104,7 @@ export const skills_data = [
     {
         id: 3,
         title: "Frontend y móvil",
-        items: ["React", "Flutter", "Tailwind CSS"],
+        items: ["React", "TypeScript", "Flutter", "Tailwind CSS", "Vite", "PWA"],
     },
     {
         id: 4,
@@ -119,6 +119,66 @@ export const skills_data = [
 ]
 
 export const projects_data = {
+    // Repositorios privados: solo se enlaza la app publicada.
+    apps: [
+        {
+            id: "wyrdex",
+            title: "Wyrdex",
+            poster: "/assets/projects/wyrdex/wyrdex.png",
+            category: "Web app local-first",
+            year: "2026",
+            summary: "Notas, tareas y decisiones de arquitectura en Markdown.",
+            description: "Gestor local de notas, listas de tareas y decisiones de arquitectura (ADRs). Todo se guarda como archivos Markdown en una carpeta que eliges: sin backend, sin base de datos y sin cuentas.",
+            tools: ["React 19", "TypeScript", "Zustand", "react-markdown", "Tailwind CSS", "Vite", "File System Access API"],
+            features: [
+                "Notas con imágenes adjuntas y galería",
+                "Listas de tareas con vista de pendientes",
+                "ADRs con plantillas Nygard y MADR",
+                "Vault de enlaces con colecciones y etiquetas",
+                "Proyectos que agrupan sus documentos",
+                "Plantillas editables sin tocar código",
+            ],
+            links: { live: "https://wyrdex.vercel.app/" },
+        },
+        {
+            id: "quoll",
+            title: "Quoll",
+            poster: "/assets/projects/quoll/quoll.png",
+            category: "Web app local-first",
+            year: "2026",
+            summary: "Biblioteca de snippets y prompts en tu propia carpeta.",
+            description: "Biblioteca de snippets sin cuenta ni servidor: vive en una carpeta de tu equipo. Sirve para código en cualquier lenguaje y también para prompts, AGENTS.md, skills y configuraciones MCP.",
+            tools: ["React 19", "TypeScript", "Shiki", "Zustand", "Radix UI", "Tailwind CSS", "Vite", "IndexedDB"],
+            features: [
+                "Varios bloques por snippet, etiquetas y favoritos",
+                "Búsqueda por título, etiqueta, lenguaje o contenido",
+                "Resaltado de sintaxis con Shiki",
+                "Cada snippet es un .json legible y sincronizable",
+                "Respaldo en el navegador con exportación",
+                "Tema claro y oscuro",
+            ],
+            links: { live: "https://quoll-rho.vercel.app/" },
+        },
+        {
+            id: "nolyx",
+            title: "Nolyx",
+            poster: "/assets/projects/nolyx/nolyx.png",
+            category: "PWA local-first",
+            year: "2026",
+            summary: "Pizarra de diagramas sin nube que funciona offline.",
+            description: "Pizarra de diagramas local-first: sin backend, sin cuentas y sin telemetría. Los tableros son archivos que viven donde tú decidas y la app se puede instalar para usarla sin conexión.",
+            tools: ["React 19", "TypeScript", "Rough.js", "perfect-freehand", "Zustand", "Radix UI", "Tailwind CSS", "Vite", "PWA"],
+            features: [
+                "Formas, lápiz, notas adhesivas, marcos e imágenes",
+                "Flechas que se anclan y siguen a las formas",
+                "Vistas guardadas y modo presentación",
+                "Exportación a PNG y SVG",
+                "Guardado en carpeta local o en el navegador",
+                "Instalable como app de escritorio (PWA)",
+            ],
+            links: { live: "https://nolyx.vercel.app/" },
+        },
+    ],
     tools: [
         {
             id: 1,

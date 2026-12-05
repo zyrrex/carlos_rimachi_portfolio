@@ -2,12 +2,12 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import { Card, Chip, useOverlayState } from '@heroui/react'
 import { ArrowUpRight } from 'lucide-react'
-import { projects_data } from '../data/portfolio'
 import Section from './ui/Section'
 import Reveal from './ui/Reveal'
-import PackageModal from './PackageModal'
+import ProjectModal from './ProjectModal'
 
-const Packages = () => {
+// Grid de proyectos. Con `covers` cada tarjeta muestra la captura de la app.
+const ProjectGrid = ({ title, projects, columns = 'sm:grid-cols-2', covers = false }) => {
     const state = useOverlayState()
     const [selected, setSelected] = useState(null)
 
@@ -17,9 +17,9 @@ const Packages = () => {
     }
 
     return (
-        <Section title="Paquetes npm">
-            <div className="grid gap-3 sm:grid-cols-2">
-                {projects_data.tools.map((project, i) => (
+        <Section title={title}>
+            <div className={`grid gap-3 ${columns}`}>
+                {projects.map((project, i) => (
                     <Reveal key={project.id} delay={i * 0.06}>
                         <motion.div
                             className="group relative h-full"
@@ -27,8 +27,16 @@ const Packages = () => {
                             transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                         >
                             <Card className="h-full border border-border transition-colors group-hover:border-accent/60">
+                                {covers && (
+                                    <img
+                                        src={project.poster}
+                                        alt=""
+                                        loading="lazy"
+                                        className="aspect-[16/10] w-full rounded-xl border border-border object-cover object-top"
+                                    />
+                                )}
                                 <Card.Header className="flex-row items-start justify-between gap-3">
-                                    <Card.Title className="font-mono text-base">
+                                    <Card.Title className={`text-base ${covers ? '' : 'font-mono'}`}>
                                         {/* El botón cubre toda la tarjeta (after:inset-0): clic accesible y válido en HTML */}
                                         <button
                                             type="button"
@@ -43,7 +51,7 @@ const Packages = () => {
                                         className="shrink-0 text-muted transition-all group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent"
                                     />
                                 </Card.Header>
-                                <Card.Content className="gap-4">
+                                <Card.Content className="justify-between gap-4">
                                     <Card.Description>{project.summary}</Card.Description>
                                     <div className="flex flex-wrap gap-1.5">
                                         {project.tools.slice(0, 3).map((tool) => (
@@ -57,9 +65,9 @@ const Packages = () => {
                 ))}
             </div>
 
-            <PackageModal state={state} project={selected} />
+            <ProjectModal state={state} project={selected} cover={covers} />
         </Section>
     )
 }
 
-export default Packages
+export default ProjectGrid

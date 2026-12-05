@@ -1,7 +1,14 @@
 import { Chip, Modal, buttonVariants } from '@heroui/react'
-import { Check, Github, Package } from 'lucide-react'
+import { Check, ExternalLink, Github, Package } from 'lucide-react'
 
-const PackageModal = ({ state, project }) => (
+// Solo se pintan los enlaces que el proyecto tenga; el primero es el principal.
+const LINKS = [
+    { key: 'live', label: 'Abrir app', Icon: ExternalLink },
+    { key: 'npm', label: 'npm', Icon: Package },
+    { key: 'github', label: 'GitHub', Icon: Github },
+]
+
+const ProjectModal = ({ state, project, cover = false }) => (
     <Modal state={state}>
         <Modal.Backdrop variant="blur">
             <Modal.Container size="lg" scroll="inside">
@@ -17,7 +24,9 @@ const PackageModal = ({ state, project }) => (
                                 <img
                                     src={project.poster}
                                     alt={`Vista de ${project.title}`}
-                                    className="h-44 w-full rounded-lg border border-border bg-surface-secondary object-contain p-3"
+                                    className={`w-full shrink-0 rounded-lg border border-border ${
+                                        cover ? 'aspect-[16/10] object-cover object-top' : 'h-44 bg-surface-secondary object-contain p-3'
+                                    }`}
                                 />
                                 <p className="text-sm leading-relaxed text-muted md:text-base">{project.description}</p>
                                 <ul className="grid gap-2 sm:grid-cols-2">
@@ -35,24 +44,18 @@ const PackageModal = ({ state, project }) => (
                                 </div>
                             </Modal.Body>
                             <Modal.Footer className="gap-2">
-                                <a
-                                    href={project.links.npm}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`${buttonVariants({ variant: 'primary' })} gap-2`}
-                                >
-                                    <Package size={16} />
-                                    npm
-                                </a>
-                                <a
-                                    href={project.links.github}
-                                    target="_blank"
-                                    rel="noopener noreferrer"
-                                    className={`${buttonVariants({ variant: 'secondary' })} gap-2`}
-                                >
-                                    <Github size={16} />
-                                    GitHub
-                                </a>
+                                {LINKS.filter(({ key }) => project.links[key]).map((link, i) => (
+                                    <a
+                                        key={link.key}
+                                        href={project.links[link.key]}
+                                        target="_blank"
+                                        rel="noopener noreferrer"
+                                        className={`${buttonVariants({ variant: i === 0 ? 'primary' : 'secondary' })} gap-2`}
+                                    >
+                                        <link.Icon size={16} />
+                                        {link.label}
+                                    </a>
+                                ))}
                             </Modal.Footer>
                         </>
                     )}
@@ -62,4 +65,4 @@ const PackageModal = ({ state, project }) => (
     </Modal>
 )
 
-export default PackageModal
+export default ProjectModal

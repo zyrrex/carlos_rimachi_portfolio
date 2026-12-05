@@ -1,8 +1,8 @@
 # Portfolio · Carlos Rimachi Silva
 
-Portfolio-CV minimalista de una sola página: experiencia, paquetes npm, stack y formación.
+Portfolio-CV minimalista de una sola página: experiencia, aplicaciones, paquetes npm, stack y formación.
 
-[Ver en vivo](https://carlosrimachi.netlify.app/)
+[Ver en vivo](https://carlos-rimachi-portfolio.vercel.app/)
 
 ## Stack
 
@@ -18,7 +18,7 @@ src/
 ├── components/
 │   ├── Hero.jsx            # Nombre, intro y accesos (CV, correo, redes, QR)
 │   ├── Experience.jsx      # Experiencia (Accordion de HeroUI)
-│   ├── Packages.jsx        # Paquetes npm + PackageModal.jsx
+│   ├── ProjectGrid.jsx     # Aplicaciones y paquetes + ProjectModal.jsx
 │   ├── Skills.jsx          # Stack agrupado
 │   ├── Education.jsx       # Estudios y certificaciones
 │   ├── Footer.jsx
@@ -29,7 +29,7 @@ src/
 
 ## Actualizar contenido
 
-Todo se edita en [`src/data/portfolio.js`](src/data/portfolio.js): experiencia, stack, paquetes, estudios y certificaciones. Los componentes solo pintan esos datos.
+Todo se edita en [`src/data/portfolio.js`](src/data/portfolio.js): experiencia, stack, apps, paquetes, estudios y certificaciones. Los componentes solo pintan esos datos.
 
 ## Scripts
 
@@ -43,4 +43,4 @@ npm run lint
 
 ## Despliegue
 
-Netlify: build command `npm run build`, publish directory `dist`.
+Vercel (preset Vite): build command `npm run build`, output directory `dist`.
